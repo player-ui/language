@@ -1,3 +1,23 @@
+# 1.0.2-next.0 (Wed Dec 09 2026)
+
+### Release Notes
+
+#### Make player deps peer and bump dev version to 1.5.0 ([#15](https://github.com/player-ui/language/pull/15))
+
+Make player dependencies peer for NPM packages and bump dev version to latest (1.5.0)
+
+---
+
+#### 🐛 Bug Fix
+
+- Make player deps peer and bump dev version to 1.5.0 [#15](https://github.com/player-ui/language/pull/15) ([@KetanReddy](https://github.com/KetanReddy))
+
+#### Authors: 1
+
+- Ketan Reddy ([@KetanReddy](https://github.com/KetanReddy))
+
+---
+
 # 1.0.1 (Wed Apr 22 2026)
 
 ### Release Notes
