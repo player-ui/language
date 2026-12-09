@@ -13,6 +13,8 @@ js_pipeline(
     peer_deps = [
         "//:node_modules/react",
         "//:node_modules/@types/react",
+        "//:node_modules/@player-ui/player",
+        "//:node_modules/@player-ui/types"
     ],
     test_deps = [
         "//:node_modules",
@@ -28,8 +30,4 @@ js_pipeline(
         "//:node_modules/tapable-ts",
         "//:node_modules/typescript",
     ],
-    peer_deps = [
-        "//:node_modules/@player-ui/player",
-        "//:node_modules/@player-ui/types"
-    ]
 )
