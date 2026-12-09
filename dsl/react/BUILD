@@ -19,8 +19,6 @@ js_pipeline(
         "//:vitest_config",
     ],
     deps = [
-        "//:node_modules/@player-ui/player",
-        "//:node_modules/@player-ui/types",
         "//:node_modules/dequal",
         "//:node_modules/fs-extra",
         "//:node_modules/globby",
@@ -30,4 +28,8 @@ js_pipeline(
         "//:node_modules/tapable-ts",
         "//:node_modules/typescript",
     ],
+    peer_deps = [
+        "//:node_modules/@player-ui/player",
+        "//:node_modules/@player-ui/types"
+    ]
 )

@@ -41,8 +41,8 @@
     "vscode-languageserver-types": "^3.15.1"
   },
   "devDependencies": {
-    "@player-ui/player": "^0.15.0",
-    "@player-ui/types": "^0.15.0",
+    "@player-ui/player": "^1.5.0",
+    "@player-ui/types": "^1.5.0",
     "@auto-it/version-file": "^10.46.0",
     "@eslint/js": "^9.22.0",
     "@vitest/coverage-v8": "^2.1.3",
