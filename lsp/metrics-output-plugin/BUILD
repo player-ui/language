@@ -24,7 +24,4 @@ js_pipeline(
         "//:node_modules/typescript",
         "//:node_modules/ts-deepmerge",
     ],
-    peer_deps = [
-        "//:node_modules/@player-ui/player"
-    ]
 )

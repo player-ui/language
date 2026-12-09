@@ -12,12 +12,6 @@ importers:
 
   .:
     dependencies:
-      '@player-ui/player':
-        specifier: '*'
-        version: 0.15.0
-      '@player-ui/types':
-        specifier: '*'
-        version: 0.15.0
       '@types/node':
         specifier: ^18.18.0
         version: 18.19.130
@@ -97,6 +91,12 @@ importers:
       '@eslint/js':
         specifier: ^9.22.0
         version: 9.39.2
+      '@player-ui/player':
+        specifier: ^1.5.0
+        version: 1.5.0
+      '@player-ui/types':
+        specifier: ^1.5.0
+        version: 1.5.0
       '@vitest/coverage-v8':
         specifier: ^2.1.3
         version: 2.1.9(vitest@2.1.9(@types/node@18.19.130)(happy-dom@13.10.1))
@@ -724,17 +724,17 @@ packages:
     resolution: {integrity: sha512-QNqXyfVS2wm9hweSYD2O7F0G06uurj9kZ96TRQE5Y9hU7+tgdZwIkbAKc5Ocy1HxEY2kuDQa6cQ1WRs/O5LFKA==, tarball: https://registry.npmjs.org/@pkgr/core/-/core-0.2.9.tgz}
     engines: {node: ^12.20.0 || ^14.18.0 || >=16.0.0}
 
-  '@player-ui/make-flow@0.15.0':
-    resolution: {integrity: sha512-Nha+1TgOV0v9AuHORAhYEwIjoU75kujHhhV/BJgs9UqLsTnBzM8jFloOuDbDKPwR1UQwc2Qa8mGvEcyn3TGK1g==, tarball: https://registry.npmjs.org/@player-ui/make-flow/-/make-flow-0.15.0.tgz}
+  '@player-ui/make-flow@1.5.0':
+    resolution: {integrity: sha512-pOB0dQ4gHqt4r7+sLPQgIPS+c3DGFaS+vlbh1h8bG/n3payVZQKMpaapwcvwf6zfhzshEHySKOOMbCSNiTgl9A==, tarball: https://registry.npmjs.org/@player-ui/make-flow/-/make-flow-1.5.0.tgz}
 
-  '@player-ui/partial-match-registry@0.15.0':
-    resolution: {integrity: sha512-1MJ0vpBcokL6O0cqunrUB/aWOaleL/1qxoWaEzcW8fxHiERpmpA+A8KT276KD7AjX+ketEXm9jFsovnKLXuMvQ==, tarball: https://registry.npmjs.org/@player-ui/partial-match-registry/-/partial-match-registry-0.15.0.tgz}
+  '@player-ui/partial-match-registry@1.5.0':
+    resolution: {integrity: sha512-2dtQWL47CFS9HLIhaSF/I5rIS1A+ZnJlZiTS/hnpQ0ng61hWuMssvSvOVDI+lLwDc7Nt7zo+bNhpOY0jeHhCqQ==, tarball: https://registry.npmjs.org/@player-ui/partial-match-registry/-/partial-match-registry-1.5.0.tgz}
 
-  '@player-ui/player@0.15.0':
-    resolution: {integrity: sha512-v4zZXRj2troYyHRYYrpmDqwlUhOOKZsA5wrDF4uvo1bsZtWrjGYdaAgeThMrcZSkRrK8ueGehKMRMJLKcbWJtw==, tarball: https://registry.npmjs.org/@player-ui/player/-/player-0.15.0.tgz}
+  '@player-ui/player@1.5.0':
+    resolution: {integrity: sha512-d8s7bwqrDUxglkvm2z4F6FP59l4dvMwD9SHGaF4FrmhW7KNbJFIfrRBH3W8ssAz8WCMNSMrFbEFqtf8tEMdYXA==, tarball: https://registry.npmjs.org/@player-ui/player/-/player-1.5.0.tgz}
 
-  '@player-ui/types@0.15.0':
-    resolution: {integrity: sha512-Z6WECxiIND9iGEaE/9/czwBjDM7Htkjthu+fMgcv8gTpVRqZB9HvKq5ImT20gYEFPAAf0IEeiqaANjId6NAMCg==, tarball: https://registry.npmjs.org/@player-ui/types/-/types-0.15.0.tgz}
+  '@player-ui/types@1.5.0':
+    resolution: {integrity: sha512-/DnQNwIIMKcu+OJGl30tChVwpb6UoeWI7Pt1/krRZQs62Z+JCFNAC+9HNBsu/1X7YnvYBYZoCQ+1z07pDcmNhg==, tarball: https://registry.npmjs.org/@player-ui/types/-/types-1.5.0.tgz}
 
   '@rollup/rollup-android-arm-eabi@4.57.1':
     resolution: {integrity: sha512-A6ehUVSiSaaliTxai040ZpZ2zTevHYbvu/lDoeAteHI8QnaosIzm4qwtezfRg1jOYaUmnzLX1AOD6Z+UJjtifg==, tarball: https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.57.1.tgz}
@@ -1637,6 +1637,9 @@ packages:
 
   fast-levenshtein@2.0.6:
     resolution: {integrity: sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==, tarball: https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz}
+
+  fast-sort@3.4.1:
+    resolution: {integrity: sha512-76uvGPsF6So53sZAqenP9UVT3p5l7cyTHkLWVCMinh41Y8NDrK1IYXJgaBMfc1gk7nJiSRZp676kddFG2Aa5+A==, tarball: https://registry.npmjs.org/fast-sort/-/fast-sort-3.4.1.tgz}
 
   fastq@1.20.1:
     resolution: {integrity: sha512-GGToxJ/w1x32s/D2EKND7kTil4n8OVk/9mycTc4VDza13lOvpUZTGX3mFSCtV9ksdGBVzvsyAVLM6mHFThxXxw==, tarball: https://registry.npmjs.org/fastq/-/fastq-1.20.1.tgz}
@@ -2616,10 +2619,6 @@ packages:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==, tarball: https://registry.npmjs.org/slash/-/slash-3.0.0.tgz}
     engines: {node: '>=8'}
 
-  sorted-array@2.0.4:
-    resolution: {integrity: sha512-58INzrX0rL6ttCfsGoFmOuQY5AjR6A5E/MmGKJ5JvWHOey6gOEOC6vO8K6C0Y2bQR6KJ8o8aFwHjp/mJ/HcYsQ==, tarball: https://registry.npmjs.org/sorted-array/-/sorted-array-2.0.4.tgz}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-
   source-map-js@1.2.0:
     resolution: {integrity: sha512-itJW8lvSA0TXEphiRoawsCksnlf8SyvmFzIhltqAHluXd88pkCd+cXJVHTDwdCr0IzwptSm035IHQktUu1QUMg==, tarball: https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.0.tgz}
     engines: {node: '>=0.10.0'}
@@ -3595,23 +3594,23 @@ snapshots:
 
   '@pkgr/core@0.2.9': {}
 
-  '@player-ui/make-flow@0.15.0':
+  '@player-ui/make-flow@1.5.0':
     dependencies:
-      '@player-ui/types': 0.15.0
+      '@player-ui/types': 1.5.0
       tslib: 2.8.1
 
-  '@player-ui/partial-match-registry@0.15.0':
+  '@player-ui/partial-match-registry@1.5.0':
     dependencies:
       '@types/dlv': 1.1.5
       dlv: 1.1.3
-      sorted-array: 2.0.4
+      fast-sort: 3.4.1
       tslib: 2.8.1
 
-  '@player-ui/player@0.15.0':
+  '@player-ui/player@1.5.0':
     dependencies:
-      '@player-ui/make-flow': 0.15.0
-      '@player-ui/partial-match-registry': 0.15.0
-      '@player-ui/types': 0.15.0
+      '@player-ui/make-flow': 1.5.0
+      '@player-ui/partial-match-registry': 1.5.0
+      '@player-ui/types': 1.5.0
       '@types/dlv': 1.1.5
       dequal: 2.0.3
       dlv: 1.1.3
@@ -3623,7 +3622,7 @@ snapshots:
       ts-nested-error: 1.2.1
       tslib: 2.8.1
 
-  '@player-ui/types@0.15.0':
+  '@player-ui/types@1.5.0':
     dependencies:
       tslib: 2.8.1
 
@@ -4704,6 +4703,8 @@ snapshots:
 
   fast-levenshtein@2.0.6: {}
 
+  fast-sort@3.4.1: {}
+
   fastq@1.20.1:
     dependencies:
       reusify: 1.1.0
@@ -5711,8 +5712,6 @@ snapshots:
   slash@1.0.0: {}
 
   slash@3.0.0: {}
-
-  sorted-array@2.0.4: {}
 
   source-map-js@1.2.0: {}
 

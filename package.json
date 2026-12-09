@@ -13,8 +13,6 @@
   },
   "packageManager": "pnpm@10.13.1",
   "dependencies": {
-    "@player-ui/player": "*",
-    "@player-ui/types": "*",
     "@types/node": "^18.18.0",
     "@types/react": "^18.3.3",
     "@typescript/vfs": "^1.4.0",

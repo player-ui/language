@@ -25,7 +25,4 @@ js_pipeline(
         "//:node_modules/vscode-languageserver-textdocument",
         "//:node_modules/vscode-languageserver-types",
     ],
-    peer_deps = [
-        "//:node_modules/@player-ui/player",
-    ]
 )
