@@ -17,7 +17,6 @@ js_pipeline(
         "//:node_modules/@xlr-lib/xlr",
         "//:node_modules/@xlr-lib/xlr-sdk",
         "//:node_modules/@xlr-lib/xlr-utils",
-        "//:node_modules/@player-ui/player",
         "//:node_modules/detect-indent",
         "//:node_modules/jsonc-parser",
         "//:node_modules/tapable-ts",

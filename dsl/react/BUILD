@@ -13,14 +13,14 @@ js_pipeline(
     peer_deps = [
         "//:node_modules/react",
         "//:node_modules/@types/react",
+        "//:node_modules/@player-ui/player",
+        "//:node_modules/@player-ui/types"
     ],
     test_deps = [
         "//:node_modules",
         "//:vitest_config",
     ],
     deps = [
-        "//:node_modules/@player-ui/player",
-        "//:node_modules/@player-ui/types",
         "//:node_modules/dequal",
         "//:node_modules/fs-extra",
         "//:node_modules/globby",

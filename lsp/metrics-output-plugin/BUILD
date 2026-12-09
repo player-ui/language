@@ -17,7 +17,6 @@ js_pipeline(
     ] + COMMON_TEST_DEPS,
     deps = [
         ":node_modules/@player-lang/json-language-service",
-        "//:node_modules/@player-ui/player",
         "//:node_modules/jsonc-parser",
         "//:node_modules/typescript-template-language-service-decorator",
         "//:node_modules/vscode-languageserver-types",
