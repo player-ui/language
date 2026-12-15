@@ -26,6 +26,7 @@ Language tooling and DSL framework for [Player UI](https://github.com/player-ui/
 
 | Package | Description |
 |---|---|
+| `@player-lang/product-spec` | Types and schema for a Product Spec: what each host of a product supports, so content can be checked against every host |
 | `@player-lang/static-xlrs` | Pre-compiled XLR type definitions for Player assets |
 | `@player-lang/test-utils` | Testing utilities for language service and DSL packages |
 
