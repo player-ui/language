@@ -1,15 +1,22 @@
 import { describe, expect, test } from "vitest";
-import { PRODUCT_SPEC_FORMAT_VERSION, validateProductSpec } from "..";
+import {
+  PRODUCT_SPEC_FORMAT_VERSION,
+  validateProductSpec,
+  validateTarget,
+} from "..";
 import { fullSpec, minimalSpec } from "./__fixtures__/specs";
 
 /** Deep copy of a fixture that a test can change */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function copy<T>(value: T): any {
   return JSON.parse(JSON.stringify(value));
 }
 
-/** The messages of the problems found in a spec */
-function messages(spec: unknown): Array<string> {
-  return validateProductSpec(spec).map((p) => p.message);
+/** The messages of the `error` problems found in a spec */
+function errors(spec: unknown): Array<string> {
+  return validateProductSpec(spec)
+    .filter((p) => p.severity === "error")
+    .map((p) => p.message);
 }
 
 describe("validateProductSpec", () => {
@@ -30,89 +37,192 @@ describe("validateProductSpec", () => {
     const spec = copy(minimalSpec);
     spec.specVersion = 2;
 
-    expect(messages(spec).length).toBeGreaterThan(0);
+    expect(errors(spec).length).toBeGreaterThan(0);
   });
 
   test("rejects a spec without the format version", () => {
     const spec = copy(minimalSpec);
     delete spec.specVersion;
 
-    expect(messages(spec).join("\n")).toContain("specVersion");
+    expect(errors(spec).join("\n")).toContain("specVersion");
   });
 
   test("rejects a spec without targets", () => {
     const spec = copy(minimalSpec);
     delete spec.targets;
 
-    expect(messages(spec).join("\n")).toContain("targets");
+    expect(errors(spec).join("\n")).toContain("targets");
   });
 
   test("rejects a target without a platform", () => {
     const spec = copy(minimalSpec);
     delete spec.targets.web.platform;
 
-    expect(messages(spec).join("\n")).toContain("platform");
+    expect(errors(spec).join("\n")).toContain("platform");
   });
 
   test("rejects an unknown key on a target", () => {
     const spec = copy(minimalSpec);
     spec.targets.web.extends = "core";
 
-    expect(messages(spec).join("\n")).toContain("extends");
-  });
-
-  test("rejects an unknown behavior value", () => {
-    const spec = copy(fullSpec);
-    spec.targets.web.behavior.unknownExternalRef = "stay";
-
-    expect(messages(spec).length).toBeGreaterThan(0);
+    expect(errors(spec).join("\n")).toContain("extends");
   });
 
   test("rejects an unknown evidence value", () => {
     const spec = copy(fullSpec);
     spec.targets.web.channels["example.channel"].evidence = "guessed";
 
-    expect(messages(spec).length).toBeGreaterThan(0);
+    expect(errors(spec).length).toBeGreaterThan(0);
   });
 
-  test("rejects EXTERNAL state handlers that are not a list", () => {
-    const spec = copy(minimalSpec);
-    spec.targets.web.externalStates = { openWidget: {} };
-
-    expect(messages(spec).length).toBeGreaterThan(0);
-  });
-
-  test("rejects an unknown outcomesFrom value", () => {
+  test("rejects a source without a version", () => {
     const spec = copy(fullSpec);
-    spec.targets.web.externalStates.openWidget[0].outcomesFrom = "host";
+    delete spec.targets.web.source.version;
 
-    expect(messages(spec).length).toBeGreaterThan(0);
+    expect(errors(spec).join("\n")).toContain("version");
   });
 
-  test("rejects a version scheme it doesn't know", () => {
-    const spec = copy(fullSpec);
-    spec.targets.ios.versions.scheme = "calendar";
+  describe("EXTERNAL states", () => {
+    test("rejects a list of handlers: each ref has one entry", () => {
+      const spec = copy(minimalSpec);
+      spec.targets.web.externalStates = { loadWidget: [{}] };
 
-    expect(messages(spec).length).toBeGreaterThan(0);
+      expect(errors(spec)).toStrictEqual([
+        'Expected an object but got an "array"',
+      ]);
+    });
+
+    test("rejects a param given as a type name, not as the type", () => {
+      const spec = copy(fullSpec);
+      spec.targets.web.externalStates.jumpTo.param = "JumpToParam";
+
+      expect(errors(spec)).toStrictEqual([
+        'Expected an object but got an "string"',
+      ]);
+    });
+
+    test("rejects a param that is not an XLR node", () => {
+      const spec = copy(fullSpec);
+      spec.targets.web.externalStates.jumpTo.param = { properties: {} };
+
+      expect(errors(spec).join("\n")).toContain('Property "type" missing');
+    });
   });
 
-  test("rejects a plugin entry without a manifest", () => {
-    const spec = copy(minimalSpec);
-    spec.targets.web.plugins = [{ only: ["text"] }];
+  describe("resource kinds", () => {
+    test("rejects a kind without locators", () => {
+      const spec = copy(fullSpec);
+      delete spec.resourceKinds.widgets.locators;
 
-    expect(messages(spec).join("\n")).toContain("manifest");
+      expect(errors(spec).join("\n")).toContain("locators");
+    });
+
+    test("rejects an asset locator without a path, listing the locator kinds", () => {
+      const spec = copy(fullSpec);
+      spec.resourceKinds.widgets.locators[0] = { asset: "widget" };
+
+      expect(
+        validateProductSpec(spec).map((p) => [p.severity, p.message]),
+      ).toStrictEqual([
+        [
+          "error",
+          "Does not match any of the expected types for type: 'Locator'",
+        ],
+        [
+          "info",
+          "Expected: AssetLocator | ExternalLocator | ExpressionLocator",
+        ],
+      ]);
+    });
+
+    test("rejects a paramPath on an expression locator", () => {
+      const spec = copy(fullSpec);
+      spec.resourceKinds.widgets.locators[3].paramPath = "args";
+
+      expect(errors(spec).length).toBeGreaterThan(0);
+    });
+
+    test("rejects a wrongly typed paramPath", () => {
+      const spec = copy(fullSpec);
+      spec.resourceKinds.widgets.locators[0].paramPath = ["metaData"];
+
+      expect(errors(spec).length).toBeGreaterThan(0);
+    });
+
+    test("rejects a locator that mixes kinds", () => {
+      const spec = copy(fullSpec);
+      spec.resourceKinds.widgets.locators[0] = { asset: "widget", arg: 0 };
+
+      expect(errors(spec).length).toBeGreaterThan(0);
+    });
+
+    test("rejects a wrongly typed locator path", () => {
+      const spec = copy(fullSpec);
+      spec.resourceKinds.widgets.locators[0].path = 3;
+
+      expect(errors(spec).length).toBeGreaterThan(0);
+    });
+
+    test("rejects a resource param given as a type name", () => {
+      const spec = copy(fullSpec);
+      spec.targets.web.resources.widgets["team/widget"].param = "TeamWidget";
+
+      expect(errors(spec).length).toBeGreaterThan(0);
+    });
+
+    test("rejects resources of a kind resourceKinds doesn't define", () => {
+      const spec = copy(fullSpec);
+      spec.targets.ios.resources = { widgts: { "team/widget": {} } };
+
+      expect(validateProductSpec(spec)).toStrictEqual([
+        {
+          message: 'Resource kind "widgts" is not defined in resourceKinds',
+          path: ["targets", "ios", "resources", "widgts"],
+          severity: "error",
+        },
+      ]);
+    });
+
+    test("rejects a closed kind that is not a list the target can have", () => {
+      const spec = copy(fullSpec);
+      spec.targets.ios.closed = ["externalStates", "channels", "widgts"];
+
+      expect(validateProductSpec(spec)).toStrictEqual([
+        {
+          message:
+            'Closed kind "widgts" is not externalStates, channels or a kind defined in resourceKinds',
+          path: ["targets", "ios", "closed", 2],
+          severity: "error",
+        },
+      ]);
+    });
+
+    test("rejects resource kinds in a spec without resourceKinds", () => {
+      const spec = copy(minimalSpec);
+      spec.targets.web.resources = { widgets: {} };
+      spec.targets.web.closed = ["widgets"];
+
+      expect(errors(spec)).toHaveLength(2);
+    });
   });
 
-  test("rejects a wrongly typed field", () => {
-    const spec = copy(fullSpec);
-    spec.resourceKinds.widgets.locators[0].path = 3;
+  test.each([
+    ["behavior", { unknownExpression: "fail-flow" }],
+    ["versions", { scheme: "semver" }],
+    ["plugins", [{ manifest: "@example/core-plugin@1.0.0" }]],
+  ])(
+    "rejects the target field %s, which the format doesn't have",
+    (key, value) => {
+      const spec = copy(minimalSpec);
+      spec.targets.web[key] = value;
 
-    expect(messages(spec).length).toBeGreaterThan(0);
-  });
+      expect(errors(spec).join("\n")).toContain(key);
+    },
+  );
 
   test("reports a problem when the spec is not an object", () => {
-    expect(messages("not a spec").length).toBeGreaterThan(0);
-    expect(messages(null).length).toBeGreaterThan(0);
+    expect(errors("not a spec").length).toBeGreaterThan(0);
+    expect(errors(null).length).toBeGreaterThan(0);
   });
 
   test("reports a problem, not an exception, for values with no JSON form", () => {
@@ -161,10 +271,10 @@ describe("validateProductSpec", () => {
 
     test("a value outside a union, at its field", () => {
       const spec = copy(fullSpec);
-      spec.targets.web.behavior.unknownExpression = "stay";
+      spec.targets.web.channels["example.channel"].evidence = "guessed";
 
       expect(errorPaths(spec)).toStrictEqual([
-        ["targets", "web", "behavior", "unknownExpression"],
+        ["targets", "web", "channels", "example.channel", "evidence"],
       ]);
     });
 
@@ -175,12 +285,12 @@ describe("validateProductSpec", () => {
       expect(errorPaths(spec)).toStrictEqual([["publishFunctions"]]);
     });
 
-    test("a problem inside an array item, with the item's index", () => {
+    test("a problem inside an entry, under its name", () => {
       const spec = copy(fullSpec);
-      spec.targets.web.externalStates.openWidget[0].outcomesFrom = "host";
+      spec.targets.web.externalStates.jumpTo.param = "JumpToParam";
 
       expect(errorPaths(spec)).toStrictEqual([
-        ["targets", "web", "externalStates", "openWidget", 0, "outcomesFrom"],
+        ["targets", "web", "externalStates", "jumpTo", "param"],
       ]);
     });
   });
@@ -194,5 +304,41 @@ describe("validateProductSpec", () => {
     expect(problems.map((p) => p.severity)).toStrictEqual(["error", "info"]);
     expect(problems[1].message).toContain("observed | declared");
     expect(problems[1].path).toStrictEqual(problems[0].path);
+  });
+});
+
+describe("validateTarget", () => {
+  test("accepts each target of a valid spec", () => {
+    Object.values(fullSpec.targets).forEach((target) => {
+      expect(validateTarget(target)).toStrictEqual([]);
+    });
+  });
+
+  test("rejects a target without a platform", () => {
+    const target = copy(fullSpec.targets.ios);
+    delete target.platform;
+
+    expect(
+      validateTarget(target)
+        .map((p) => p.message)
+        .join("\n"),
+    ).toContain("platform");
+  });
+
+  test("reports paths from the target, not from a spec", () => {
+    const target = copy(fullSpec.targets.web);
+    target.channels["example.channel"].evidence = "guessed";
+
+    expect(
+      validateTarget(target)
+        .filter((p) => p.severity === "error")
+        .map((p) => p.path),
+    ).toStrictEqual([["channels", "example.channel", "evidence"]]);
+  });
+
+  test("reports a problem, not an exception, for values with no JSON form", () => {
+    expect(validateTarget(() => 1)).toStrictEqual([
+      { message: "The target is not JSON", path: [], severity: "error" },
+    ]);
   });
 });
