@@ -9,4 +9,5 @@ packages:
   - "lsp/json-language-server"
   - "lsp/metrics-output-plugin"
   - "common/static-xlrs"
+  - "common/product-spec"
   - "common/test-utils"
